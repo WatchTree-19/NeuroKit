@@ -57,7 +57,7 @@ def markov_test_markovity(sequence):
     valid = fm != 0
 
     # Get numerator and denominator
-    num = fm * len(sequence)
+    num = fm * fm.sum()
     den = np.tile(fm.sum(axis=1), (k, 1)).T * np.tile(fm.sum(axis=0), (k, 1))
 
     # Compute statistics

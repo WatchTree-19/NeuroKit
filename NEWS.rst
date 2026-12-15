@@ -83,6 +83,8 @@ Changes in Results
   difference, so it is not counted as a sign change. Before, a flat segment within a decrease
   counted as two sign changes. This only affects signals with repeated consecutive values (e.g.,
   quantized or low-resolution recordings).
+* ``markov_test_markovity()`` used the sequence length instead of the number of transitions, which
+  added about 2 to ``Markovity_t`` and made p-values too small.
 * ``fractal_dfa()`` with ``overlap=True`` (the default, and therefore the ``DFA`` and ``MFDFA``
   indices of ``hrv_nonlinear()`` and ``rsp_rrv()``) now includes the last window that fits in the
   signal. Before, the window starting at ``len(signal) - window`` was left out, so the last

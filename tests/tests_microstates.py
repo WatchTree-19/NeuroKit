@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import scipy.stats
 
 import neurokit2 as nk
 from neurokit2.microstates.microstates_segment import _microstates_segment_runsegmentation
@@ -132,6 +133,16 @@ def test_microstates_segmentation_cv_gev_order_and_map_scale():
     sequence, _, _, _ = _microstates_segment_runsegmentation(eeg, maps, output["GFP"], n_microstates=3)
     scaled_sequence, _, _, _ = _microstates_segment_runsegmentation(eeg, scaled_maps, output["GFP"], n_microstates=3)
     np.testing.assert_array_equal(sequence, scaled_sequence)
+
+
+def test_markov_test_markovity_total():
+    sequence = np.random.default_rng(0).choice(["A", "B", "C"], size=200)
+    result = nk.markov_test_markovity(sequence)
+
+    _, info = nk.transition_matrix(sequence)
+    g, p, _, _ = scipy.stats.chi2_contingency(info["Occurrences"], lambda_="log-likelihood")
+    np.testing.assert_allclose(result["Markovity_t"], g)
+    np.testing.assert_allclose(result["Markovity_p"], p)
 
 
 def test_microstates_segment_documented_clustering_methods():
