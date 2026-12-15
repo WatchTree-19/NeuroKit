@@ -59,7 +59,7 @@ def markov_test_random(fm):
 
     # Store results
     out["Random_Chi2"] = results[0]
-    out["Random_df"] = len(fm) * (len(fm) - 1) / 2
-    out["Random_p"] = results[1]
+    out["Random_df"] = (fm.shape[0] - 1) * (fm.shape[1] - 1)
+    out["Random_p"] = scipy.stats.chi2.sf(out["Random_Chi2"], out["Random_df"])
 
     return out

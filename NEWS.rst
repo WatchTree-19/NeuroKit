@@ -72,6 +72,8 @@ Changes in Results
   of the published ones for dimensions 3 to 7, and was not scaled by the SD of the signal (the
   formula gives r in units of the SD, so the same tolerance was returned whatever the amplitude
   of the signal).
+* ``markov_test_random()`` now uses (rows - 1) * (columns - 1) degrees of freedom for ``Random_p``
+  and ``Random_df``, as in ``scipy.stats.chi2_contingency()``. p-values were too large.
 * ``complexity_optimize()`` now calls ``complexity_delay()``, ``complexity_dimension()`` and
   ``complexity_tolerance()`` instead of its own copies of them, which tested one delay less than
   ``delay_max`` and mapped ``"rosenstein1993"`` to the average displacement method.

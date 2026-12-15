@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import scipy.stats
 
 import neurokit2 as nk
 from neurokit2.microstates.microstates_segment import _microstates_segment_runsegmentation
@@ -85,6 +86,17 @@ def test_microstates_segment_keeps_clustering_kwargs_out_of_preprocessing():
 
     assert output["Sequence"].shape == (eeg.shape[1],)
     assert output["Info_algorithm"]["sklearn_model"].n_init == 2
+
+
+def test_markov_test_random_df():
+    sequence = np.random.default_rng(0).choice(["A", "B", "C"], size=200)
+    _, info = nk.transition_matrix(sequence)
+    result = nk.markov_test_random(info["Occurrences"])
+
+    chi2, p, df, _ = scipy.stats.chi2_contingency(info["Occurrences"])
+    np.testing.assert_allclose(result["Random_Chi2"], chi2)
+    np.testing.assert_allclose(result["Random_p"], p)
+    assert result["Random_df"] == df
 
 
 def test_microstates_classify_preserves_map_sequence_correspondence():
