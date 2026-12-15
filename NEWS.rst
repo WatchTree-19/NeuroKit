@@ -60,6 +60,8 @@ Changes in Results
   for a slope of 40 degrees on an arbitrarily scaled curve.
 * ``complexity_delay(method="gautama2003")`` now uses the number of delay vectors, rather than the
   length of the signal, in the description-length penalty of the entropy ratio.
+* ``markov_test_symmetry()`` ignored pairs of states with transitions in only one direction, so
+  strongly asymmetric sequences could give ``Symmetry_p = 1``.
 * ``complexity_dimension(method="fnn")`` now returns the first dimension at which the proportion
   of false nearest neighbours drops below 2% (or within 1.85 times its minimum when it stays
   above). It used to accept the dimension before the drop when the proportion reached exactly 0

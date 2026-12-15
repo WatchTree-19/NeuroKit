@@ -54,8 +54,7 @@ def markov_test_symmetry(fm):
     t = 0.0
     for i, j in np.ndindex(fm.shape):
         if i != j:
-            f = fm[i, j] * fm[j, i]
-            if f > 0:
+            if fm[i, j] > 0:
                 t += fm[i, j] * np.log((2.0 * fm[i, j]) / (fm[i, j] + fm[j, i]))
 
     # Run test

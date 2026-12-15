@@ -54,6 +54,16 @@ def test_microstates_clean_input_shapes_and_standardization():
     np.testing.assert_allclose(np.std(data, axis=1, ddof=1), 1, atol=1e-12)
 
 
+def test_markov_test_symmetry_one_direction():
+    # A -> B -> C -> A, never in the other direction
+    _, info = nk.transition_matrix(["A", "B", "C"] * 10 + ["A"])
+    result = nk.markov_test_symmetry(info["Occurrences"])
+
+    # Each of the 30 transitions contributes log(2 * 10 / (10 + 0))
+    np.testing.assert_allclose(result["Symmetry_t"], 2 * 30 * np.log(2))
+    assert result["Symmetry_p"] < 0.001
+
+
 def test_microstates_clean_mne_epochs():
     import mne
 
