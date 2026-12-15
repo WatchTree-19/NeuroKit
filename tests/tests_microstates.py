@@ -33,6 +33,20 @@ def test_microstates_peaks():
     assert all(elem in peaks_frederic for elem in peaks_nk)  # only works when distance_between = 0.01
 
 
+def test_transition_matrix_higher_order():
+    rng = np.random.default_rng(0)
+    sequence = rng.choice(["A", "B", "C"], size=500, p=[0.6, 0.3, 0.1])
+    tm, _ = nk.transition_matrix(sequence, order=2)
+    tm = np.asarray(tm)
+
+    # The probabilities after each pair of states sum to 1
+    np.testing.assert_allclose(tm.sum(axis=-1), 1)
+
+    # P(A | A, C) matches a direct count
+    after_ac = sequence[2:][(sequence[:-2] == "A") & (sequence[1:-1] == "C")]
+    np.testing.assert_allclose(tm[0, 2, 0], np.mean(after_ac == "A"))
+
+
 def test_microstates_peaks_training_selection():
     eeg = np.random.RandomState(42).normal(size=(4, 20))
 

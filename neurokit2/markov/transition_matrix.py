@@ -98,7 +98,7 @@ def transition_matrix(sequence, order=1, adjust=True, show=False):
     freqs[idx, :] = 1
 
     # Convert to probabilities
-    tm = (freqs.T / freqs.sum(axis=-1)).T
+    tm = freqs / freqs.sum(axis=-1, keepdims=True)
 
     # If no adjustment, revert to 0
     freqs[idx, :] = 0

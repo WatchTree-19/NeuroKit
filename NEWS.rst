@@ -50,6 +50,8 @@ Changes in Results
   symbols (the number of bins), as in Kaspar & Schuster (1987), instead of n / log2(n), which gave
   values well above 1 for random signals (2.17 for white noise in 8 bins). The binarizations (the
   default) and PLZC are unchanged.
+* ``transition_matrix()`` with ``order`` above 1 returned probabilities that did not sum to 1 for
+  each history of states, because they were divided by the total of the reversed history.
 * ``complexity_delay()`` with the autocorrelation methods (``"theiler1990"``, ``"casdagli1991"``,
   ``"rosenstein1993"``) returned the delay plus one: the autocorrelation at lag 0 was labelled as
   delay 1. They now return the first lag at which the autocorrelation is at or below the
