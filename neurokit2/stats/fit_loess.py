@@ -66,6 +66,8 @@ def fit_loess(y, X=None, alpha=0.75, order=2):
     assert 0 < alpha <= 1, "Alpha has to be between 0 and 1"
     assert len(X) == len(y), "Length of X and y are different"
 
+    # Positions are used as indices below
+    X, y = np.asarray(X), np.asarray(y)
     X_domain = X
 
     n = len(X)

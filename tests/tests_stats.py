@@ -78,6 +78,18 @@ def test_fit_loess():
     assert np.allclose(np.mean(signal - fit), -0.0201905899, atol=0.0001)
 
 
+def test_fit_loess_series():
+    x = np.random.default_rng(0).permutation(np.linspace(0, 10, 100))
+    data = pd.DataFrame({"x": x, "y": np.sin(x)}).sort_values("x")
+    expected, _ = nk.fit_loess(data["y"].values, X=data["x"].values, alpha=0.2)
+
+    fit, _ = nk.fit_loess(data["y"], X=data["x"], alpha=0.2)
+    np.testing.assert_allclose(fit, expected)
+
+    fit, _ = nk.fit_loess(list(data["y"]), X=list(data["x"]), alpha=0.2)
+    np.testing.assert_allclose(fit, expected)
+
+
 def test_fit_error():
     import sklearn.metrics
 
