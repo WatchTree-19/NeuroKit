@@ -27,6 +27,9 @@ Changes in Results
 * ``hrv_time()`` now fits TINN across all left and right triangle endpoints and
   includes the histogram tails in the fitting error. Isolated intervals no longer
   force the fitted triangle to start at the shortest interval.
+* ``events_find()`` with several event channels now removes the conditions of the events excluded by
+  ``duration_min``, ``duration_max``, ``start_at``, ``end_at``, ``inter_min``, ``discard_first`` or
+  ``discard_last``. The remaining events could have the wrong condition.
 * ``fractal_correlation()`` with the default ``radius``, and therefore ``HRV_CD``, can differ.
 * ``expspace()`` returns different values when ``start`` is above 0.
 * ``entropy_approximate()`` (and ``entropy_fuzzy(approximate=True)``, ``entropy_range(approximate=True)``,

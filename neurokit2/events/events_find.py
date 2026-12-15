@@ -151,6 +151,8 @@ def events_find(
         )
         return events
 
+    all_onsets = events["onset"]
+
     # Remove based on duration
     to_keep = np.full(len(events["onset"]), True)
     to_keep[events["duration"] < duration_min] = False
@@ -181,6 +183,11 @@ def events_find(
     if discard_last > 0:
         events["onset"] = events["onset"][0 : -1 * discard_last]
         events["duration"] = events["duration"][0 : -1 * discard_last]
+
+    # Keep only the conditions of the remaining events
+    if "condition" in events:
+        kept = np.isin(all_onsets, events["onset"])
+        events["condition"] = [c for c, k in zip(events["condition"], kept) if k]
 
     events = _events_find_label(events, event_labels=event_labels, event_conditions=event_conditions)
 

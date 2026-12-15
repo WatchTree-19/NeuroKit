@@ -98,3 +98,30 @@ def test_stim_events_find():
     assert list(stim_events["onset"]) == [10, 60, 150]
     assert list(stim_events["duration"]) == [20, 20, 20]
     assert stim_events["condition"] == [1, 3, 7]
+
+
+@pytest.mark.parametrize(
+    "kwargs, expected",
+    [
+        ({"duration_min": 10}, [1, 1, 2, 3]),
+        ({"duration_max": 10}, [2]),
+        ({"start_at": 50}, [2, 1, 2, 3]),
+        ({"end_at": 100}, [1, 2, 1]),
+        ({"inter_min": 30}, [1, 2, 2, 3]),
+        ({"discard_first": 1}, [2, 1, 2, 3]),
+        ({"discard_last": 2}, [1, 2, 1]),
+    ],
+)
+def test_stim_events_find_filtered(kwargs, expected):
+    # onsets 10, 60, 80, 120, 160 with conditions 1, 2, 1, 2, 3
+    channel1, channel2 = np.zeros(200), np.zeros(200)
+    channel1[10:30] = 1
+    channel2[60:65] = 1
+    channel1[80:95] = 1
+    channel2[120:140] = 1
+    channel1[160:180] = 1
+    channel2[160:180] = 1
+
+    events = nk.events_find([channel1, channel2], **kwargs)
+    assert events["condition"] == expected
+    assert len(events["onset"]) == len(expected)
